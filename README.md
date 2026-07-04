@@ -33,3 +33,5 @@ npm test
 
 > All specs fail until implemented — that's the point. Add more stub+spec pairs to grow the batch
 > toward the spike's ideal of 10–20 issues.
+
+<!-- gate-test: 8cc00e0 -->
