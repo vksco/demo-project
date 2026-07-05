@@ -22,7 +22,7 @@ export function romanToInt(roman: string): number {
   for (let i = 0; i < s.length; i++) {
     const cur = VALUES[s[i]];
     const next = i + 1 < s.length ? VALUES[s[i + 1]] : 0;
-    total += cur < next ? -cur : cur;
+    total += cur <= next ? -cur : cur;
   }
   return total;
 }
