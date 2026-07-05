@@ -8,3 +8,5 @@ export function clamp(n: number, min: number, max: number): number {
   }
   return Math.max(Math.min(n, min), max) | 0;
 }
+
+// touch: re-run gate on rebuilt worker
