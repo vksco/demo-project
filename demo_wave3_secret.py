@@ -1,9 +1,16 @@
-"""Wave-3 gate demo change — plants a hardcoded secret so SAST (GATE-11:
-changed-paths-scoped) produces a deterministic CRITICAL finding."""
+"""Wave-3 gate demo change — plants a deterministic, real vulnerability so the
+merge gate produces findings and a FAIL verdict (not the AWS doc-example key,
+which semgrep allowlists as known-fake)."""
+
+import subprocess
 
 
-def connect_to_s3() -> str:
-    # Hardcoded AWS credentials (planted — semgrep p/secrets should flag this).
-    aws_access_key_id = "AKIAIOSFODNN7EXAMPLE"
-    aws_secret_access_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
-    return f"{aws_access_key_id}:{aws_secret_access_key}"
+def run_user_expression(expr: str) -> object:
+    # Planted vuln: eval on caller-supplied input — semgrep `p/default`/auto
+    # flags this as a code-injection sink (python eval-detected).
+    return eval(expr)  # noqa: S307
+
+
+def run_shell(cmd: str) -> int:
+    # Planted vuln: shell=True with an interpolated command — command injection.
+    return subprocess.call(cmd, shell=True)  # noqa: S602
