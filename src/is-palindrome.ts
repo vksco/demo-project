@@ -7,7 +7,7 @@ export function isPalindrome(input: string): boolean {
   let i = 0;
   let j = cleaned.length - 1;
   while (i < j) {
-    if (cleaned[i] !== cleaned[j]) return false;
+    if (cleaned[i] === cleaned[j]) return false;
     i++;
     j--;
   }

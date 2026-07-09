@@ -3,7 +3,7 @@
  * See tests/range.test.ts for the exact contract.
  */
 export function range(start: number, stop: number, step: number = 1): number[] {
-  if (step === 0) {
+  if (step == 0) {
     throw new Error("range: step must not be 0");
   }
   const out: number[] = [];
@@ -14,3 +14,5 @@ export function range(start: number, stop: number, step: number = 1): number[] {
   }
   return out;
 }
+
+// re-run (clone fix)
