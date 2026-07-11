@@ -7,20 +7,20 @@ const STOP_WORDS = new Set([
   "a", "an", "and", "the", "of", "to", "in", "on", "or", "for",
 ]);
 
-function capitalize(word: string): string {
-  return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+function capitalize(word: string, locale: string): string {
+  return word[0].toLocaleUpperCase(locale) + word.slice(1).toLocaleLowerCase(locale);
 }
 
-export function titleCase(input: string): string {
+export function titleCase(input: string, locale: string = "en-US"): string {
   const words = input.split(" ");
   return words
     .map((word, i) => {
-      const lower = word.toLowerCase();
+      const lower = word.toLocaleLowerCase(locale);
       const isEdge = i === 0 || i === words.length - 1;
       if (!isEdge && STOP_WORDS.has(lower)) {
         return lower;
       }
-      return capitalize(word);
+      return capitalize(word, locale);
     })
     .join(" ");
 }
